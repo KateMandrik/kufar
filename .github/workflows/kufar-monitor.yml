@@ -1,0 +1,50 @@
+name: Kufar monitor
+
+on:
+  schedule:
+    # 12:00 Minsk (UTC+3) on every second day of the month.
+    # The job then waits a random 0-60 minutes, so posts land about 12:00-13:00 Minsk.
+    - cron: "0 9 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Restore seen ads database
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: kufar-seen-${{ github.run_id }}
+          restore-keys: |
+            kufar-seen-
+
+      - name: Build
+        run: mvn -q -DskipTests package
+
+      - name: Wait a random daytime offset
+        if: github.event_name == 'schedule'
+        run: |
+          delay=$((RANDOM % 3601))
+          echo "Sleeping ${delay}s before posting"
+          sleep "$delay"
+
+      - name: Publish new listings
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: java -jar target/kufar-monitor-1.0.0.jar --once --config config.json
