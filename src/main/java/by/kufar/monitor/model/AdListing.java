@@ -22,6 +22,7 @@ public class AdListing {
     public String condition = "";
     public String sellerName = "";
     public boolean companyAd;
+    public boolean free;
     public boolean newBuilding;
     public Integer rooms;
     public BigDecimal sizeM2;

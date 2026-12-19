@@ -31,6 +31,9 @@ public final class AdParser {
         if (ad.link.isBlank() && ad.adId > 0) {
             ad.link = "https://www.kufar.by/item/" + ad.adId;
         }
+        if (ad.priceByn != null && ad.priceByn.compareTo(java.math.BigDecimal.ZERO) == 0) {
+            ad.free = true;
+        }
         return ad;
     }
 
@@ -102,6 +105,8 @@ public final class AdParser {
                     }
                 }
                 case "condition" -> ad.condition = firstNonBlank(display(parameter), raw(parameter));
+                case "remuneration_type" -> ad.free = "2".equals(raw(parameter))
+                        || display(parameter).toLowerCase().contains("бесплат");
                 default -> {
                     if (key.endsWith("_brand") || "brand".equals(key)) {
                         ad.brand = display(parameter);

@@ -17,6 +17,7 @@ public class WatchConfig {
     public List<String> priorityKeywords = new ArrayList<>();
     public List<String> brandQueries = new ArrayList<>();
     public boolean qualityFilter;
+    public boolean freeOnly;
     public Double minPriceByn;
     public Double maxPriceByn;
     public Double brandedMaxPriceByn;
@@ -59,7 +60,7 @@ public class WatchConfig {
         if (!isApartment() && !isGoods()) {
             throw new IllegalArgumentException("watch " + id + ": type должен быть goods или apartment");
         }
-        if (categories == null || categories.isEmpty()) {
+        if (!freeOnly && (categories == null || categories.isEmpty())) {
             throw new IllegalArgumentException("watch " + id + ": не заданы categories");
         }
         if (pages < 1) {

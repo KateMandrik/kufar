@@ -64,6 +64,18 @@
       "twoRoomMaxPricePerM2Usd": 1950,
       "pages": 3,
       "maxAdsPerPost": 3
+    },
+    {
+      "id": "free",
+      "name": "Бесплатно",
+      "type": "goods",
+      "enabled": true,
+      "freeOnly": true,
+      "categories": [],
+      "keywords": [],
+      "maxPriceByn": 0,
+      "pages": 2,
+      "maxAdsPerPost": 7
     }
   ]
 }

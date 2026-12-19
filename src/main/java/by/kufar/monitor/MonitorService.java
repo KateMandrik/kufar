@@ -290,6 +290,15 @@ public class MonitorService {
             return queries;
         }
 
+        if (watch.freeOnly) {
+            Map<String, String> params = baseParams();
+            params.put("typ", "sell");
+            params.put("cur", "BYR");
+            params.put("prc", "r:0,0");
+            queries.add(params);
+            return queries;
+        }
+
         if (watch.qualityFilter) {
             double searchMax = watch.premiumMaxPriceByn != null ? watch.premiumMaxPriceByn
                     : watch.brandedMaxPriceByn != null ? watch.brandedMaxPriceByn

@@ -28,6 +28,15 @@ public final class ListingFilter {
     }
 
     private static Optional<MatchResult> matchGoods(WatchConfig watch, AdListing ad) {
+        if (watch.freeOnly) {
+            boolean free = ad.free || (ad.priceByn != null && ad.priceByn.compareTo(BigDecimal.ZERO) == 0);
+            if (!free) {
+                return Optional.empty();
+            }
+            MatchResult result = new MatchResult(ad, watch.name, false);
+            result.priceUsd = ad.priceUsd;
+            return Optional.of(result);
+        }
         if (ad.priceByn == null || watch.maxPriceByn == null) {
             return Optional.empty();
         }

@@ -149,11 +149,15 @@ public class TelegramNotifier {
                 text.append("Пометки: ").append(escape(String.join(", ", match.flags))).append('\n');
             }
         } else {
-            text.append("Цена: ").append(plain(ad.priceByn)).append(" BYN");
-            if (ad.priceUsd != null) {
-                text.append(" / ").append(plain(ad.priceUsd)).append(" $");
+            if (ad.free || (ad.priceByn != null && ad.priceByn.compareTo(java.math.BigDecimal.ZERO) == 0)) {
+                text.append("Цена: бесплатно\n");
+            } else {
+                text.append("Цена: ").append(plain(ad.priceByn)).append(" BYN");
+                if (ad.priceUsd != null) {
+                    text.append(" / ").append(plain(ad.priceUsd)).append(" $");
+                }
+                text.append('\n');
             }
-            text.append('\n');
             if (!ad.brand.isBlank() && !"Другой".equalsIgnoreCase(ad.brand)) {
                 text.append("Бренд: ").append(escape(ad.brand)).append('\n');
             }
@@ -187,6 +191,8 @@ public class TelegramNotifier {
             tags.append(" #книги");
         } else if (section.contains("квартир")) {
             tags.append(" #квартиры #минск #продажа");
+        } else if (section.contains("бесплат")) {
+            tags.append(" #бесплатно #даром");
         }
         return tags.toString();
     }
@@ -212,6 +218,11 @@ public class TelegramNotifier {
             text.append("Адрес: ").append(escape(address(ad))).append('\n');
             if (!match.flags.isEmpty()) {
                 text.append("Пометки: ").append(escape(String.join(", ", match.flags))).append('\n');
+            }
+        } else if (ad.free || (ad.priceByn != null && ad.priceByn.compareTo(java.math.BigDecimal.ZERO) == 0)) {
+            text.append("Цена: бесплатно\n");
+            if (!ad.location().isBlank()) {
+                text.append("Город/район: ").append(escape(ad.location())).append('\n');
             }
         } else {
             text.append("Цена: ").append(plain(ad.priceByn)).append(" BYN");
