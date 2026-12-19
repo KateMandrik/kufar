@@ -1,0 +1,69 @@
+{
+  "pollIntervalMinutesMin": 15,
+  "pollIntervalMinutesMax": 30,
+  "requestDelaySecondsMin": 3,
+  "requestDelaySecondsMax": 7,
+  "pageSize": 30,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "databasePath": "data/sent-ads.db",
+  "notifyOnFirstRun": true,
+  "watches": [
+    {
+      "id": "vintage",
+      "name": "Винтаж",
+      "type": "goods",
+      "enabled": true,
+      "categories": [3060, 3100, 4030, 4170, 8020, 19030],
+      "keywords": ["статуэтка", "фигурка", "брошь", "украшение", "колье", "серьги", "браслет", "сумка", "клатч", "посуда", "сервиз", "утварь", "ваза", "интерьер", "винтаж"],
+      "priorityKeywords": ["статуэтка", "фигурка", "сумка", "люкс", "брошь", "украшение", "посуда", "сервиз", "утварь", "ваза", "интерьер", "винтаж"],
+      "maxPriceByn": 500,
+      "pages": 1,
+      "maxAdsPerPost": 7
+    },
+    {
+      "id": "clothes",
+      "name": "Одежда и аксессуары",
+      "type": "goods",
+      "enabled": true,
+      "categories": [8080, 8110, 8020, 19010, 19030],
+      "keywords": [],
+      "excludeKeywords": ["винтаж", "vintage", "антиквар", "брошь", "статуэт", "фигурк", "для зрения", "под заказ", "автодокумент", "обложка", "окрашивание"],
+      "qualityFilter": true,
+      "minPriceByn": 10,
+      "maxPriceByn": 50,
+      "brandedMaxPriceByn": 80,
+      "premiumMaxPriceByn": 120,
+      "minPhotos": 3,
+      "brandQueries": ["Zara", "Mango", "Massimo Dutti", "Uniqlo", "H&M", "Levi's", "Nike", "Adidas", "Tommy Hilfiger", "Calvin Klein", "Ecco", "Lacoste", "Michael Kors", "Furla", "Coach"],
+      "pages": 1,
+      "maxAdsPerPost": 7
+    },
+    {
+      "id": "books",
+      "name": "Книги",
+      "type": "goods",
+      "enabled": true,
+      "categories": [4040],
+      "keywords": [],
+      "maxPriceByn": 15,
+      "pages": 1,
+      "maxAdsPerPost": 4
+    },
+    {
+      "id": "flats-minsk-sale",
+      "name": "Квартиры в Минске, продажа",
+      "type": "apartment",
+      "enabled": true,
+      "categories": [1010],
+      "dealType": "sell",
+      "region": 7,
+      "maxPriceUsd": 100000,
+      "minPhotos": 5,
+      "oneRoomMaxPricePerM2Usd": 2150,
+      "oneRoomMaxPriceUsd": 85000,
+      "twoRoomMaxPricePerM2Usd": 1950,
+      "pages": 3,
+      "maxAdsPerPost": 3
+    }
+  ]
+}

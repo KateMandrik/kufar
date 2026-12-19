@@ -1,0 +1,10 @@
+target/
+dependency-reduced-pom.xml
+data/
+.env
+.env.*
+!.env.example
+*.db
+.idea/
+*.iml
+.github/workflows/
