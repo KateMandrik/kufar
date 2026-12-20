@@ -39,7 +39,7 @@ jobs:
       - name: Wait a random daytime offset
         if: github.event_name == 'schedule'
         run: |
-          delay=$((RANDOM % 3601))
+          delay=$((RANDOM % 60))
           echo "Sleeping ${delay}s before posting"
           sleep "$delay"
 
