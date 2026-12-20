@@ -4,7 +4,7 @@ on:
   schedule:
     # 12:00 Minsk (UTC+3) on every second day of the month.
     # The job then waits a random 0-60 minutes, so posts land about 12:00-13:00 Minsk.
-    - cron: "17 9 * * *"
+    - cron: "54 7 * * *"
   workflow_dispatch:
 
 permissions:
